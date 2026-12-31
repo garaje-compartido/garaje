@@ -1,0 +1,13 @@
+Licencias
+
+Required Notice: Copyright 2026 Salvador González (https://github.com/salvagzpr)
+
+Aplicación creada por Salvador González y compartida con sus amigos para que la disfruten. Licencia PolyForm Noncommercial 1.0.0 <https://polyformproject.org/licenses/noncommercial/1.0.0>: puede usarla, cambiarla y compartirla, pero no con fines comerciales, y hay que conservar este aviso. El texto que vale es el de la licencia, en ../LICENSE.md. Se entrega tal cual, sin garantía. Las condiciones para participar están en ../CONDICIONES.md.
+
+Modelo 3D: modelos/406.glb e iconos: obra derivada de Peugeot 406 V6 <https://sketchfab.com/3d-models/peugeot-406-v6-7cb921f0266d4a729e44ff69f7c0c730>, de DR1KING100K <https://sketchfab.com/DR1KING100K>, CC BY 4.0 <https://creativecommons.org/licenses/by/4.0/> según su ficha. Modificado: piezas retiradas y sustituidas, colores y simplificación. Hay que conservar esta autoría. La licencia es la que declara quien lo publicó; no se ha podido comprobar que toda la obra sea suya. modelos/motor.glb: propio, de Salvador González.
+
+vendor/three.min.js: three.js <https://threejs.org> y meshoptimizer <https://github.com/zeux/meshoptimizer>, licencia MIT (vendor/LICENSE-three.txt).
+archivo.woff2: tipografía Archivo, The Archivo Project Authors, SIL Open Font License 1.1 (vendor/LICENSE-Archivo.txt).
+Lluvia: datos de Open-Meteo <https://open-meteo.com>.
+
+Las marcas Peugeot y las demás que aparezcan son de sus titulares; esta aplicación no tiene relación con ellas.

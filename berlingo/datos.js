@@ -1,3 +1,4 @@
+// Copyright 2026 Salvador González (https://github.com/salvagzpr). Uso no comercial: véanse LICENSE.md y CONDICIONES.md, en la raíz del repositorio.
 // Conexión con la hoja privada. Sin enlace personal no hay datos: la página pública está vacía.
 // Cada cambio se guarda primero en el dispositivo y después se envía: se puede usar sin cobertura.
 // Las aplicaciones de los amigos (PROPIO, en amigos.js) guardan todo solo en su dispositivo, con otro prefijo y sin hoja.

@@ -1,3 +1,4 @@
+// Copyright 2026 Salvador González (https://github.com/salvagzpr). Uso no comercial: véanse LICENSE.md y CONDICIONES.md, en la raíz del repositorio.
 // Todo lo propio de este coche. Lo que se cambie aquí cambia en toda la aplicación. Sin datos personales: la matrícula y los apuntes solo están en el dispositivo.
 (()=>{
 // ve3d: modelo, sombra, cámara inicial, faros y colores {material:[color, metalizado, rugosidad, barniz]}

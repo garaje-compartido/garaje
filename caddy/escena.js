@@ -1,3 +1,4 @@
+// Copyright 2026 Salvador González (https://github.com/salvagzpr). Uso no comercial: véanse LICENSE.md y CONDICIONES.md, en la raíz del repositorio.
 // Escena 3D: carga los modelos, mueve la cámara, abre el capó y deja ver la mecánica.
 import * as T from './vendor/three.min.js';const {GLTFLoader,MeshoptDecoder}=T;
 import {MECANICA} from './mecanica.js';import * as MUGRE from './mugre.js';import * as LUCES from './luces.js';

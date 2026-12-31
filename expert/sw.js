@@ -1,6 +1,6 @@
 // Permite instalar la aplicación, abrirla al instante y usarla sin cobertura.
 // En cada versión nueva, subir el número de C. FIJOS: todos los archivos que necesita.
-const C='mi-expert-1',PREF='mi-expert-',FIJOS=["./", "index.html", "coche.js", "app.js", "cuentas.js", "datos.js", "escena.js", "mecanica.js", "mugre.js", "luces.js", "mando.js", "lluvia.js", "vendor/three.min.js", "archivo.woff2", "modelos/expert.glb", "cartel.webp", "icono-192.png", "manifest.json"];
+const C='mi-expert-2',PREF='mi-expert-',FIJOS=["./", "index.html", "coche.js", "app.js", "cuentas.js", "datos.js", "escena.js", "mecanica.js", "mugre.js", "luces.js", "mando.js", "lluvia.js", "vendor/three.min.js", "archivo.woff2", "modelos/expert.glb", "cartel.webp", "icono-192.png", "manifest.json"];
 // ---- Apertura inmediata:  ----
 // Se enseña lo guardado sin esperar a la red. Unos segundos después se comprueba si hay versión nueva y, si la hay,
 // se guarda entera para la próxima apertura: nunca se mezclan archivos de dos versiones.

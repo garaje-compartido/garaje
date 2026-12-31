@@ -1,3 +1,4 @@
+// Copyright 2026 Salvador González (https://github.com/salvagzpr). Uso no comercial: véanse LICENSE.md y CONDICIONES.md, en la raíz del repositorio.
 // Aceite y filtros (cuándo se cambiaron y cuándo toca) y lo que cuesta mantener cada vehículo.
 // Todo sale de las pestañas de siempre: los cambios son filas de «Revisiones» y los próximos, de «Avisos». Se carga antes que app.js.
 // de: de dónde sale el plazo propuesto. Sin fuente no se propone ninguno.

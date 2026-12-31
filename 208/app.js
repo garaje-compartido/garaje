@@ -1,3 +1,4 @@
+// Copyright 2026 Salvador González (https://github.com/salvagzpr). Uso no comercial: véanse LICENSE.md y CONDICIONES.md, en la raíz del repositorio.
 // Interfaz: puntos sobre el vehículo, tarjeta, recorrido, listas y formularios.
 const $=(s,e=document)=>e.querySelector(s),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={atras:'<path d="M20 12H4.500M11 5l-7 7 7 7"/>',baja:'<path d="m5 9 7 7 7-7"/>',ok:'<path d="m4 12.500 5 5L20 6.500"/>',mas:'<path d="M12 5v14M5 12h14"/>',gota:'<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3zM9 15a3 3 0 0 0 3 3"/>'};
@@ -178,7 +179,7 @@ function dibuja(){ensucia();miraLluvia();$('#luz').hidden=ve!='coche'||!ESCENA.l
   <section id="ficha"><div class="cap"><h2>Ficha</h2><button class="lig" data-edita="vehiculos|${ve}">Cambiar</button></div><dl class="dat">${[['Kilómetros',c.km&&ent(c.km)+(c.kmf?' ('+fec(c.kmf,1)+')':'')],['Motor',c.mot],['Color',c.col],['Matriculación',c.fm&&fec(c.fm)],['Compra',c.fc&&fec(c.fc)+(c.kmc?', con '+ent(c.kmc)+' km':'')],['Titular',c.tit],['Bastidor',c.vin],['Neumáticos',c.neu]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${h(x[1])}</dd>`).join('')}</dl>${c.nota?`<p class="mut">${h(c.nota)}</p>`:''}
   <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="todas" style="width:22px;min-height:22px" ${todas?'checked':''}>Mostrar también las piezas sin datos</label></section>
   ${LOCAL?`<section id="datos"><h2>Datos técnicos</h2><dl class="dat">${PROPIO.datos.map(x=>`<dt>${h(x[0])}</dt><dd>${h(x[1])}</dd>`).join('')}</dl><p class="mut">${h(PROPIO.aviso)}</p><p class="mut">Fuentes: ${PROPIO.f.map(([a,b])=>`<a href="${h(b)}" target="_blank" rel="noopener">${h(a)}</a>`).join(', ')}.</p></section>`:''}
-  <footer class="mut" style="font-size:14px">${LOCAL?PROPIO.cred+' El claxon es un sonido sintetizado.':'Modelo del coche: parte de «Peugeot 406 V6», de DR1KING100K, licencia CC BY 4.0. Motor y moto: modelos propios.'} Las posiciones de las piezas son aproximadas. Aplicación de Salvador González, compartida para uso no comercial. <a href="../">Ver las de los demás</a> · <a href="LICENCIAS.txt">Créditos y licencia</a>.</footer>`;tira();pon(msj);situa()}
+  <footer class="mut" style="font-size:14px">${LOCAL?PROPIO.cred+' El claxon es un sonido sintetizado.':'Modelo del coche: parte de «Peugeot 406 V6», de DR1KING100K, licencia CC BY 4.0. Motor y moto: modelos propios.'} Las posiciones de las piezas son aproximadas. <a href="../">Garaje compartido</a> · <a href="LICENCIAS.txt">Créditos</a>.</footer>`;tira();pon(msj);situa()}
 // ---------- Formularios ----------
 const CAMPOS={
 revisiones:{t:'revisión',c:[['q','Qué se ha hecho','',1],['pz','Pieza','pieza'],['f','Fecha','fecha'],['km','Kilómetros','num'],['eu','Coste (€)','num'],['ta','Taller o estación'],['res','Resultado de la ITV','res'],['nota','Notas','largo']]},
@@ -272,3 +273,13 @@ const abierto=cambia(ve,1).catch(e=>{console.error(e);$('#cartel')?.remove();$('
 DATOS.trae().then(()=>{if(!$('#dlg').open&&!escribiendo())dibuja();ESCENA.matricula(coche().mat||window.PROPIO?.ficticia||'')});
 // La copia para abrir sin conexión se guarda cuando el coche ya se ve: antes competía con él por la red
 if('serviceWorker'in navigator&&location.protocol=='https:')abierto.then(()=>setTimeout(()=>(LOCAL?navigator.serviceWorker.register('sw.js'):navigator.serviceWorker.register('sw.js')).catch(()=>{}),1500));
+// ---------- Mudanza desde la aplicación anterior ----------
+/** Recibe los apuntes en el propio enlace, tras #traer=. Esa parte no se envía a ningún servidor. Siempre pregunta antes de guardar. */
+async function traer(){const x=/^#traer=([gj])([\w-]+)$/.exec(location.hash);if(!x)return;history.replaceState(null,'',location.pathname+location.search);
+  const T=['revisiones','avisos','seguros','compras','partes','multas'];let t,j;
+  try{const b=Uint8Array.from(atob(x[2].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));t=x[1]=='g'?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b);j=JSON.parse(t);if(!Array.isArray(j.vehiculos))throw 0}
+  catch{return abre('<div><h2>No se han podido traer</h2><p>El enlace ha llegado incompleto. En la aplicación anterior, use «Guardar copia» y, aquí, «Recuperar una copia».</p><div class="pie"><button data-cierra>Cerrar</button></div></div>')}
+  const n=T.reduce((s,k)=>s+(Array.isArray(j[k])?j[k].length:0),0),hay=T.reduce((s,k)=>s+DATOS[k].todas().length,0),cu=k=>k==1?'1 apunte':k+' apuntes';
+  abre(`<div><h2>Traer sus datos</h2><p>Llegan la ficha del coche y ${cu(n)} de su aplicación anterior. Se guardan solo en este dispositivo.</p>${hay?`<p class="ojo">Aquí ya hay ${cu(hay)}: se sustituirán.</p>`:''}<div class="pie"><button class="pri" id="traelos">Traerlos</button><button data-cierra>Ahora no</button></div></div>`);
+  $('#traelos').onclick=()=>{try{DATOS.repone(t);dibuja();ESCENA.matricula?.(coche().mat||PROPIO.ficticia||'');abre(`<div><h2>Ya están aquí</h2><p>Compruebe que no falta nada. Después instale esta aplicación y quite la anterior: desde ahora, lo que apunte en una no pasa a la otra.</p>${ponla()}<div class="pie"><button data-cierra>Cerrar</button></div></div>`)}catch{abre('<div><h2>No se han podido traer</h2><p>Los datos no tienen el formato esperado. No se ha cambiado nada.</p><div class="pie"><button data-cierra>Cerrar</button></div></div>')}}}
+if(LOCAL){addEventListener('hashchange',traer);traer()}
