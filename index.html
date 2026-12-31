@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Garaje compartido</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Las aplicaciones de nuestros coches: cada uno mejora la suya y los demás copian lo que les gusta. De Salvador González, para sus amigos.">
+<meta name="author" content="Salvador González"><meta name="robots" content="noindex"><meta name="theme-color" content="#15181a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315181a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffc22e' d='M4 28V10l12-6 12 6v18h-5V14H9v14z'/%3E%3Cpath stroke='%23ffc22e' stroke-width='2' d='M9 18h14M9 22h14'/%3E%3C/svg%3E">
+<link rel="preload" href="208/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(208/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--pared:#15181a;--ink:#f3f1ea;--mut:#b4b6b1;--ama:#ffc22e;--lin:#3a4043;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;background:var(--pared)}
+body{margin:0;color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}h1,h2,h3{font-stretch:125%;font-weight:800;line-height:1;text-wrap:balance}a{color:var(--ama);text-underline-offset:3px}
+button,.bot{font:inherit;font-weight:650;color:inherit;cursor:pointer;min-height:44px;padding:9px 16px;border:2px solid currentColor;border-radius:3px;background:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,color .15s}
+:focus-visible{outline:3px solid var(--ama);outline-offset:3px}
+.lleno{background:var(--ama);border-color:var(--ama);color:#1b1503}.lleno:hover{background:#ffd467;border-color:#ffd467}
+.w{width:min(1180px,100% - 36px);margin-inline:auto}
+/* Rótulo */
+header{padding:max(26px,env(safe-area-inset-top)) 0 22px;border-bottom:10px solid;border-image:repeating-linear-gradient(-45deg,var(--ama) 0 18px,#15181a 18px 36px) 10}
+header .w{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(38px,9.4vw,112px);letter-spacing:-.035em;margin-left:-.05em}header p{max-width:31ch;color:var(--mut)}header b{color:var(--ink)}
+/* Plazas */
+#plazas{display:grid;grid-template-columns:repeat(4,1fr);background:#0c0e0f;gap:10px;padding:0 10px}
+.plaza{position:relative;height:min(74svh,640px);min-height:480px;overflow:hidden;background:radial-gradient(92% 46% at 50% 45%,var(--luz),transparent 74%),linear-gradient(var(--fondo) 64%,var(--suelo) 64.4%,var(--fondo));isolation:isolate}
+.plaza img{position:absolute;z-index:-1;left:50%;top:54%;width:min(148%,560px);height:auto;max-width:none;translate:-50% -50%;transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+.plaza:hover img,.plaza:focus-within img{scale:1.07}
+.plaza h2{font-size:clamp(20px,2.3vw,31px);padding:30px 18px 0;text-shadow:0 1px 12px #0006}.plaza h2 small{display:block;font-size:14px;font-weight:500;font-stretch:100%;letter-spacing:0;margin-top:7px;color:#fffc}
+.pie{position:absolute;inset:auto 0 0;padding:14px 18px 18px;display:grid;gap:8px;background:linear-gradient(transparent,#0008 46%)}
+.plaza .bot{background:#101314;border-color:#101314;color:#fff}.plaza .bot:hover{background:var(--ama);border-color:var(--ama);color:#1b1503}
+.plaza button{border-color:#fff8;font-size:15px}.plaza button[aria-pressed=true]{background:#fff;color:#15181a;border-color:#fff}
+/* Persiana: se levanta al entrar */
+.plaza::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(#0000 calc(100% - 16px),#0a0b0c 0),repeating-linear-gradient(#8b9296 0,#646b6f 3px,#4c5356 19px,#2c3133 22px);translate:0 -97.5%;animation:sube 1.15s cubic-bezier(.6,.02,.25,1) backwards;animation-delay:calc(.25s + var(--i)*.16s)}
+@keyframes sube{from{translate:0 0}}
+/* Muro */
+#muro{padding:clamp(52px,9vw,110px) 0 30px}h2.t{font-size:clamp(28px,5.2vw,60px);letter-spacing:-.025em}
+.sub{color:var(--mut);max-width:58ch;margin-top:14px}
+#lista{list-style:none;margin-top:34px}
+#lista li{display:grid;grid-template-columns:210px 1fr auto;gap:8px 30px;align-items:center;padding:0 24px 0 0;margin-bottom:10px;background:linear-gradient(90deg,var(--fondo),color-mix(in srgb,var(--fondo) 32%,var(--pared)) 78%)}
+#lista .auto{align-self:stretch;min-height:150px;background:radial-gradient(closest-side,var(--luz),transparent) center/130% 130%;position:relative;overflow:hidden}#lista .auto img{position:absolute;left:50%;top:50%;width:270px;height:auto;max-width:none;translate:-50% -50%}
+#lista .tx{padding:20px 0}#lista h3{font-size:clamp(20px,2.5vw,29px);line-height:1.08;margin:5px 0 9px}#lista small{color:#fffc;font-size:14.5px}#lista p{max-width:60ch}
+#lista .cap{grid-column:2/-1;width:min(340px,100%);margin:0 0 20px;border:3px solid #0007;display:block}
+.vacio{border:3px dashed var(--lin);padding:clamp(24px,5vw,54px);margin-top:34px;display:grid;gap:18px;justify-items:start}.vacio p{font-size:clamp(20px,2.7vw,31px);font-weight:650;font-stretch:112%;line-height:1.2;max-width:25ch}
+/* Participar */
+#como{padding:clamp(48px,8vw,96px) 0}#como ol{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:36px}
+#como li{counter-increment:p;border-top:4px solid var(--ama);padding-top:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}#como li::before{content:counter(p);font-size:64px;line-height:.8;font-weight:850;font-stretch:125%;color:var(--ama)}
+#como h3{font-size:22px}#como li p{color:var(--mut)}#mio{font-weight:700;color:var(--ink)}
+select{font:inherit;color:inherit;background:#23282b;border:2px solid var(--lin);border-radius:3px;min-height:46px;padding:8px 12px;width:100%}label{display:grid;gap:5px;font-weight:650;width:100%}
+.ojo{margin-top:44px;padding:20px 24px;border-left:10px solid var(--ama);background:#22272a;max-width:74ch}
+footer{border-top:1px solid var(--lin);padding:34px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut)}footer .w{display:flex;flex-wrap:wrap;gap:16px 50px;justify-content:space-between}footer strong{color:var(--ink);font-size:20px;font-stretch:115%}footer p{max-width:60ch}
+#dicho{position:fixed;z-index:9;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;background:#f3f1ea;color:#15181a;font-weight:650;padding:13px 20px;border-radius:3px;box-shadow:0 8px 30px #000a;width:max-content;max-width:calc(100% - 32px)}
+dialog{border:0;border-radius:4px;background:#22272a;color:inherit;width:min(600px,100% - 28px);padding:24px}dialog::backdrop{background:#000b}dialog h2{font-size:24px;margin-bottom:12px}textarea{width:100%;min-height:210px;font:15px/1.5 ui-monospace,monospace;background:#15181a;color:inherit;border:2px solid var(--lin);border-radius:3px;padding:12px}dialog .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media(max-width:900px){#plazas{grid-template-columns:repeat(2,1fr)}.plaza{height:460px;min-height:0}.plaza:nth-child(n+3){margin-top:0}#como ol{grid-template-columns:1fr}#lista li{grid-template-columns:130px 1fr;padding-right:16px;gap:0 18px}#lista .auto img{width:190px}#lista li>button{grid-column:2;justify-self:start;margin-bottom:18px}#lista .tx{padding-bottom:12px}}
+@media(max-width:560px){#plazas{grid-template-columns:1fr;gap:8px;padding:0}.plaza{height:390px}.plaza img{width:430px;top:49%}.pie{grid-template-columns:1fr 1fr}.pie>*{padding-inline:8px}#lista li{grid-template-columns:1fr;padding:0}#lista .auto{min-height:140px}#lista .auto img{width:270px}#lista .tx,#lista li>button,#lista .cap{margin-inline:18px;grid-column:1}#lista .cap{width:calc(100% - 36px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header><div class="w"><h1>Garaje compartido</h1><p>De <b>Salvador González</b>, para sus amigos. Cada uno mejora la aplicación de su coche y los demás copian lo que les gusta.</p></div></header>
+<main>
+<section id="plazas" aria-label="Los coches"></section>
+<section id="muro"><div class="w"><h2 class="t">Lo que vamos metiendo</h2><p class="sub">Lo último, arriba. Si algo le gusta, cópielo: su IA lo adapta a su coche.</p><ul id="lista" aria-live="polite"></ul></div></section>
+<section id="como"><div class="w"><h2 class="t">Meter algo nuevo</h2><p class="sub">No hace falta saber programar. Lo escribe la IA que usted prefiera.</p>
+<ol>
+<li><h3>Entrar</h3><p>Cree una cuenta gratuita en GitHub y dígale a Salvador su nombre de usuario. Le llegará una invitación: acéptela. Solo se hace una vez.</p><a class="bot" href="https://github.com/signup" target="_blank" rel="noopener">Crear la cuenta</a></li>
+<li><h3>Pedírselo a su IA</h3><p>Copie el texto, péguelo en Claude, ChatGPT o la que use, y escriba al final lo que quiere.</p><label>Su coche<select id="elige"></select></label><button class="lleno" id="pide">Copiar el texto para mi IA</button><p>Si no puede abrir el enlace, adjúntele <a href="https://github.com/garaje-compartido/garaje/archive/refs/heads/main.zip">todo en un ZIP</a>.</p></li>
+<li><h3>Subirlo</h3><p>Si su IA está conectada a GitHub, lo sube ella. Si le da un ZIP, súbalo usted con este botón, sin descomprimirlo, y pulse «Commit changes». En un par de minutos está publicado.</p><a class="bot" id="sube" target="_blank" rel="noopener">Subir el ZIP</a></li>
+</ol>
+<div class="ojo"><p><strong>Este sitio lo puede ver cualquiera.</strong> No suba matrículas, bastidores, pólizas ni copias de sus datos. Lo que apunta en la aplicación no sale de su móvil.</p></div></div></section>
+</main>
+<footer><div class="w"><p><strong>Creado por Salvador González</strong><br>Compartido para disfrutarlo, no para venderlo. Se puede usar, cambiar y pasar a otros sin fines comerciales, conservando esta autoría: <a href="https://github.com/garaje-compartido/garaje/blob/main/LICENSE.md">licencia PolyForm Noncommercial</a>. Los modelos del 208 y de la Berlingo parten de obras de otros autores, citados en cada aplicación.</p><p><a href="https://github.com/garaje-compartido/garaje">Todo el código</a><br><a href="https://github.com/garaje-compartido/garaje/commits/main">Historial de cambios</a></p></div></footer>
+<div id="dicho" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<script>
+const COCHES={
+208:{n:'Peugeot 208',m:'1.0 PureTech, 68 CV',fondo:'#2c4a58',luz:'#86a9b8',suelo:'#152932'},
+expert:{n:'Peugeot Expert',m:'2.0 de gasolina, 136 CV',fondo:'#6f5a3e',luz:'#dcc8a6',suelo:'#43351f'},
+berlingo:{n:'Citroën Berlingo',m:'1.9 D, 69 CV',fondo:'#2f5742',luz:'#94bfa3',suelo:'#1a3226'},
+caddy:{n:'Volkswagen Caddy',m:'1.9 TDI, 105 CV',fondo:'#6a3527',luz:'#d9a08c',suelo:'#381a13'}};
+const REPO='https://github.com/garaje-compartido/garaje',$=s=>document.querySelector(s),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pinta=c=>`--fondo:${c.fondo};--luz:${c.luz};--suelo:${c.suelo}`;
+let mio='',NOV=[];try{mio=localStorage.getItem('compartido-mio')||''}catch{}if(!COCHES[mio])mio='';
+const orden=Object.keys(COCHES).sort((a,b)=>b-a||0),MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],fecha=f=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(f);return m?`${+m[3]} de ${MES[m[2]-1]} de ${m[1]}`:''};
+$('#plazas').innerHTML=orden.map((k,i)=>`<article class="plaza" style="${pinta(COCHES[k])};--i:${i}"><h2>${COCHES[k].n}<small>${COCHES[k].m}<span data-n="${k}"></span></small></h2><img src="${k}/cartel.webp" alt="${COCHES[k].n}" width="900" height="900"><div class="pie"><a class="bot" href="${k}/">Abrir</a><button data-mio="${k}">Es el mío</button></div></article>`).join('');
+$('#elige').innerHTML='<option value="">Elija su coche</option>'+orden.map(k=>`<option value="${k}">${COCHES[k].n}</option>`).join('');
+function marca(){document.querySelectorAll('[data-mio]').forEach(b=>{const s=b.dataset.mio==mio;b.setAttribute('aria-pressed',s);b.textContent=s?'Es el mío ✓':'Es el mío'});$('#elige').value=mio;$('#sube').href=REPO+(mio?'/upload/main/'+mio:'');muro()}
+function pon(k){mio=k;try{localStorage.setItem('compartido-mio',k)}catch{}marca()}
+let t;const di=x=>{const d=$('#dicho');d.textContent=x;d.hidden=false;clearTimeout(t);t=setTimeout(()=>d.hidden=true,4200)};
+async function copia(x){try{await navigator.clipboard.writeText(x);di('Copiado. Péguelo en su IA.')}catch{$('#dlg').innerHTML='<h2>Texto para su IA</h2><textarea readonly></textarea><div class="fila"><button data-cierra>Cerrar</button></div>';$('#dlg textarea').value=x;$('#dlg').showModal();$('#dlg textarea').select()}}
+const base=()=>`Trabaja en el repositorio ${REPO}\nLee primero AGENTS.md y sigue sus normas.\nMi coche es el ${COCHES[mio].n}: cambia solo la carpeta «${mio}».\n\n`;
+/** Pregunta el coche una sola vez y sigue con lo que se había pedido. */
+function con(f){if(mio)return f();$('#dlg').innerHTML=`<h2>¿Cuál es su coche?</h2><div class="fila">${orden.map(k=>`<button data-soy="${k}">${COCHES[k].n}</button>`).join('')}</div>`;$('#dlg').showModal();$('#dlg').onclick=e=>{const k=e.target.dataset?.soy;if(k){$('#dlg').close();$('#dlg').onclick=null;pon(k);f()}}}
+function muro(){$('#lista').innerHTML=NOV.map((x,i)=>{const c=COCHES[x.k],de=COCHES[x.de];return`<li style="${pinta(c)}"><div class="auto"><img src="${x.k}/cartel.webp" alt="" loading="lazy"></div><div class="tx"><small>${h([c.n,fecha(x.fecha),de&&'copiado de: '+de.n].filter(Boolean).join(' · '))}</small><h3>${h(x.titulo)}</h3><p>${h(x.que)}</p></div>${x.k==mio?'':`<button data-copia="${i}">Copiarla a la mía</button>`}${x.imagen&&/^[\w./-]+\.(webp|png|jpe?g)$/i.test(x.imagen)&&!x.imagen.includes('..')?`<img class="cap" src="${x.k}/${h(x.imagen)}" alt="Captura de «${h(x.titulo)}»" loading="lazy">`:''}</li>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.mio)pon(d.mio==mio?'':d.mio);else if('cierra'in d)$('#dlg').close();else if(b.id=='pide'||b.id=='pide2')con(()=>copia(base()+'Quiero: '));
+else if(d.copia){const x=NOV[d.copia];con(()=>{if(x.k==mio)return di('Esa ya es de su coche.');copia(base()+`Copia a mi aplicación la mejora «${x.titulo}», que está en la carpeta «${x.k}» (archivos: ${[].concat(x.archivos||[]).join(', ')}).\nAdáptala a mi coche sin perder nada de lo que ya tiene la mía, y apúntala en mi novedades.json con "de": "${x.k}".`)})}});
+$('#elige').onchange=e=>pon(e.target.value);marca();
+Promise.all(orden.map(k=>fetch(k+'/novedades.json',{cache:'no-cache'}).then(r=>r.json()).then(l=>(Array.isArray(l)?l:[]).filter(x=>x&&x.titulo).map((x,i)=>({...x,k,i}))).catch(()=>{const s=$(`[data-n="${k}"]`);s.textContent=' · novedades.json no se puede leer';return null}))).then(L=>{
+NOV=L.flatMap(l=>l||[]).sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||''))||a.i-b.i);L.forEach((l,i)=>{if(l?.length)$(`[data-n="${orden[i]}"]`).textContent=` · ${l.length} ${l.length==1?'mejora':'mejoras'}`});
+if(NOV.length)muro();else $('#lista').outerHTML='<div class="vacio" id="lista0"><p>Aún no hay nada. El primero que suba algo estrena el muro.</p><button class="lleno" id="pide2">Copiar el texto para mi IA</button></div><ul id="lista" hidden></ul>'});
+</script>
+</body></html>
