@@ -1,0 +1,50 @@
+# Con cada cambio: abre los ZIP, revisa y publica la web.
+name: Publicar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.web.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Abrir los ZIP
+        id: zip
+        continue-on-error: true
+        run: python3 desempaquetar.py
+      - name: Buscar datos personales
+        run: python3 revisar.py --privado
+      - name: Guardar lo descomprimido
+        env:
+          QUIEN: ${{ github.actor }}
+          NUM: ${{ github.actor_id }}
+        run: |
+          git config user.name "$QUIEN"
+          git config user.email "$NUM+$QUIEN@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Abre el ZIP subido por $QUIEN"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: web
+        uses: actions/deploy-pages@v4
+      - name: Revisar el resto
+        run: python3 revisar.py
+      - name: Avisar si el ZIP no se pudo abrir
+        if: steps.zip.outcome == 'failure'
+        run: exit 1
