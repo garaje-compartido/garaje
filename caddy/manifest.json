@@ -1,0 +1,31 @@
+{
+ "name": "Mi Caddy",
+ "short_name": "Mi Caddy",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "lang": "es",
+ "display": "standalone",
+ "background_color": "#6a3527",
+ "theme_color": "#6a3527",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

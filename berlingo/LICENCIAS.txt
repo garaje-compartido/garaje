@@ -1,0 +1,13 @@
+Licencias
+
+Required Notice: Copyright 2026 Salvador González (https://github.com/salvagzpr)
+
+Aplicación creada por Salvador González y compartida con sus amigos para que la disfruten. Licencia PolyForm Noncommercial 1.0.0 <https://polyformproject.org/licenses/noncommercial/1.0.0>: puede usarla, cambiarla y compartirla, pero no con fines comerciales, y hay que conservar este aviso. El texto que vale es el de la licencia, en ../LICENSE.md. Se entrega tal cual, sin garantía.
+
+Modelo 3D: modelos/berlingo.glb: obra derivada de Peugeot Partner 2004 <https://sketchfab.com/3d-models/peugeot-partner-2004-188d3703aa2c4f9087a9efb75396c3b9>, de DR1KING100K <https://sketchfab.com/DR1KING100K>, CC BY 4.0 según su ficha. Modificado: piezas, colores y simplificación. Hay que conservar esta autoría. La licencia es la que declara quien lo publicó; no se ha podido comprobar que toda la obra sea suya. Revíselo antes de un uso comercial.
+
+vendor/three.min.js: three.js <https://threejs.org> y meshoptimizer <https://github.com/zeux/meshoptimizer>, licencia MIT (vendor/LICENSE-three.txt).
+archivo.woff2: tipografía Archivo, The Archivo Project Authors, SIL Open Font License 1.1 (vendor/LICENSE-Archivo.txt).
+Lluvia: datos de Open-Meteo <https://open-meteo.com>.
+
+Las marcas Citroën y las demás que aparezcan son de sus titulares; esta aplicación no tiene relación con ellas.

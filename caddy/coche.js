@@ -1,0 +1,39 @@
+// Todo lo propio de este coche. Lo que se cambie aquí cambia en toda la aplicación. Sin datos personales: la matrícula y los apuntes solo están en el dispositivo.
+(()=>{
+// ve3d: modelo, sombra, cámara inicial, faros y colores {material:[color, metalizado, rugosidad, barniz]}
+const P=window.PROPIO={id:'caddy',n:'Volkswagen Caddy',mot:'1.9 TDI 105 CV',mot0:'1.9 TDI',col:'Gris azulado',neu:'195/65 R15',color:'#6a3527',fuego:'diésel',luz:[.62,.78,2.14],pil:[.76,.92,-1.95],ej:[1.42,-1.262],z:[2.31,-2.10],alto:1.83,capo:1.0,luna:[0,1.38,1.0],esp:[1.0,1.205,.80],
+ datos:[['Motor','1.9 TDI, 1.896 cm³, con turbo'],['Versión','Life, de 2009'],['Potencia','105 CV a 4.000 rpm'],['Par máximo','250 Nm a 1.900 rpm'],['Velocidad máxima','166 km/h'],['De 0 a 100 km/h','13,3 s'],['Depósito','60 l'],['Caja de cambios','manual, 5 velocidades'],['Consumo mixto oficial','6,0 l/100 km'],['Longitud','4,41 m'],['Anchura','1,80 m'],['Altura','1,83 m'],['Entre ejes','2,68 m'],['Peso','1.475 kg'],['Neumáticos de serie','195/65 R15']],
+ aviso:'Datos de catálogo de la Caddy Life 1.9 TDI de 105 CV.',
+ f:[['km77','https://www.km77.com/coches/volkswagen/caddy/2004/estandar/life/caddy-life-19-tdi-105-cv/datos'],['Encycarpedia','https://www.encycarpedia.com/es/volkswagen/04-caddy-life-1-9-tdi-105-mpv']],cred:'Modelo 3D propio.',
+ve3d:{m:['modelos/caddy.glb'],s:[2.8,5.4],ini:{az:-36,el:8,d:7.5,t:[0,.80,.05]},luz:{f:[.62,.78,2.14],t:[.76,.92,-1.95],c:0xfff0d4},col:{pintura:[0x5a6a75,.55,.30,.7],fondopiloto:[0xe2e4e3,.1,.3],rojovidrio:[0xb0151b,0,.2],plastico:[0x202428,0,.62],plastico2:[0x24292d,0,.55],cromo:[0xeef2f4,.4,.25],llantaplata:[0xc6cccf,.45,.36],asientos:[0xa3a5a6,0,.95],interior:[0x8d9092,0,.9],salpicadero:[0x3a3f45,0,.82]}}};
+P.dir='caddy';// prefijo de los datos guardados: no cambiar
+const gas=P.fuego=='gasolina',die=P.fuego=='diésel';
+P.piezas={motor:'Motor',aceite:'Aceite y filtros',distribucion:'Correas',refrigeracion:'Refrigeración',electrico:die?'Batería, arranque y calentadores':gas?'Batería, arranque y bujías':'Batería y arranque',luces:'Faros y bombillas',limpia:'Limpiaparabrisas',embrague:'Embrague y cambio',frenos:'Frenos',suspension:'Amortiguación y dirección',neumaticos:'Neumáticos',retrovisor:'Retrovisores',interior:'Interior y climatización',itv:P.itv||'ITV',pilotos:'Pilotos traseros',escape:'Escape',carroceria:'Carrocería',papeles:'Seguro y papeles',otros:'Otros'};
+// Dónde está cada cosa en el modelo y consejos generales, válidos para cualquier coche. Sin plazos ni cantidades que dependan del motor.
+const[zf,zr]=P.z,[ed,et]=P.ej,H=P.alto,q=H/1.5,m='Mire el plazo en el manual o pregunte en el taller.';
+P.pz={
+motor:{a:[0,P.capo,zf-.55],c:[-22,30,3.4*q],que:'Las posiciones bajo el capó son aproximadas: el modelo no lleva motor.',ojo:'Con el motor caliente, no abra el circuito de refrigeración ni acerque las manos al ventilador.',quien:'Taller'},
+aceite:{a:[-.28,P.capo-.02,zf-.50],c:[-30,32,3*q],que:'El aceite separa las piezas que rozan, se lleva el calor y arrastra la suciedad. El filtro la retiene.',cuando:'Mire el nivel cada mes, en llano y con el motor frío. '+m,ojo:'El aceite caliente quema. Lleve el usado a un punto limpio.',quien:'Casa: nivel. Taller: cambio'},
+distribucion:{a:[-.52,P.capo-.08,zf-.62],c:[-52,24,3.2*q],que:'Une el movimiento de los pistones con el de las válvulas. Si se rompe, puede arruinar el motor.',cuando:'Va por kilómetros y también por años. '+m,quien:'Taller'},
+refrigeracion:{a:[0,.42,zf-.02],c:[-14,8,3*q],que:'El anticongelante enfría el motor y evita la corrosión.',cuando:'Mire el nivel cada mes, en frío.',ojo:'No abra el tapón con el motor caliente: sale líquido hirviendo a presión.',quien:'Casa: nivel. Taller: cambio'},
+electrico:{a:[.40,P.capo-.02,zf-.52],c:[24,30,3*q],que:die?'La batería mueve el arranque; los calentadores ayudan al diésel a encender en frío.':gas?'La batería mueve el arranque; las bujías encienden la gasolina.':'La batería mueve el arranque y alimenta todo lo eléctrico.',cuando:'Si arranca con pereza, pida que midan la batería.',quien:'Taller'},
+luces:{a:[P.luz[0],P.luz[1],P.luz[2]+.06],c:[24,8,2.6*q],n:['luces'],que:'Ver y que le vean.',cuando:'Compruebe todas las luces antes de un viaje. Puede probarlas aquí con el botón del faro.',quien:'Casa o taller'},
+limpia:{a:P.luna,c:[-16,30,2.9*q],n:['limpia'],que:'Las escobillas barren el agua del cristal.',cuando:'Cada año, o en cuanto dejen rayas.',ojo:'Sujete el brazo al quitar la escobilla: si cae, puede romper el cristal.',quien:'Casa'},
+embrague:{a:[.30,.34,ed+.15],c:[38,6,3*q],que:'Une y separa el motor de las ruedas para cambiar de marcha.',cuando:'Si patina o cuesta meter la marcha, llévelo al taller.',quien:'Taller'},
+frenos:{a:[.82,.32,et],c:[106,5,2.7*q],n:['frenos'],que:'Las pastillas aprietan los discos; en algunos coches, detrás hay tambores.',cuando:'Si chirría, vibra o el pedal baja más de lo normal, no espere.',ojo:'Son una pieza de seguridad: mejor en un taller.',quien:'Taller'},
+suspension:{a:[.80,.66,ed],c:[62,10,2.9*q],que:'Mantiene las ruedas pegadas al suelo.',cuando:'Si rebota, se va de lado o los neumáticos se gastan de un solo borde.',quien:'Taller'},
+neumaticos:{a:[.88,.32,ed],c:[76,5,2.7*q],n:['neumaticos'],que:'Lo único que toca la carretera.',donde:'Las medidas autorizadas están en la ficha técnica. Las que lleva, en el flanco.',cuando:'Presión cada mes y antes de viajar, en frío. El dibujo no puede bajar de 1,6 mm.',quien:'Casa: presión. Taller: cambio'},
+retrovisor:{a:P.esp,c:[52,12,2.4*q],que:'Limpios y bien orientados.',quien:'Casa'},
+interior:{a:[0,H*.72,.10],c:[-26,20,3.6*q],que:'El filtro del habitáculo limpia el aire que entra.',cuando:'Si los cristales se empañan o huele a humedad, mire ese filtro.',quien:'Casa o taller'},
+itv:{a:[-.42,H*.80,P.luna[2]-.05],c:[-20,20,3*q],que:P.itv?'Inspección obligatoria. Con matrícula holandesa se llama APK.':'Inspección obligatoria.',cuando:'Manda la fecha de sus papeles.',quien:'Estación de inspección'},
+pilotos:{a:P.pil,c:[152,8,2.9*q],n:['pilotos'],que:'Posición, freno, intermitente y marcha atrás.',cuando:'Pida a alguien que pise el freno mientras usted mira.',quien:'Casa o taller'},
+escape:{a:[.42,.24,zr+.12],c:[160,3,2.9*q],que:'Saca los gases y apaga el ruido.',cuando:'Si suena más o huele a gases dentro, vaya al taller cuanto antes.',ojo:'Los gases en el habitáculo son peligrosos.',quien:'Taller'},
+carroceria:{a:[.90,H*.45,-.35],c:[62,10,4.6*q],que:'Chapa pintada con un barniz encima.',cuando:'Lave cuanto antes las sales y los excrementos: atacan el barniz.',quien:'Casa'}};
+const D='Un año es una costumbre prudente. Manda el manual de su coche.';
+P.cambios=[{k:'aceite',n:'Aceite y filtro de aceite',pz:'aceite',en:['aceite','motor'],re:/aceite/,g:'varilla',rep:12,de:D},{k:'aire',n:'Filtro de aire',pz:'aceite',en:['aceite','motor'],re:/filtros?( de| del)? aire|filtros$/,g:'aire',de:'Sin plazo propuesto. '+m},
+ ...(gas?[{k:'bujias',n:'Bujías',pz:'electrico',en:['electrico','motor'],re:/buj[ií]as?/,g:'cabina',de:'Sin plazo propuesto. '+m}]:die?[{k:'gasoleo',n:'Filtro de gasóleo',pz:'aceite',en:['aceite','motor'],re:/filtro.*(gas[oó]leo|gasoil|combustible|di[eé]sel)/,g:'gasoleo',de:'Sin plazo propuesto. '+m}]:[]),
+ {k:'habitaculo',n:'Filtro del habitáculo',pz:'interior',en:['interior','aceite'],re:/filtro.*(habit[aá]culo|polen|cabina)/,g:'cabina',rep:12,de:'Un año, o antes si los cristales se empañan. No todas las versiones lo llevan.'}];
+// Oferta de instalación de Android: hay que recogerla en cuanto llega
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();P.ofrece=e;window.dibuja?.()});addEventListener('appinstalled',()=>{P.ofrece=null;window.dibuja?.()});
+P.instalada=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;P.iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+})();

@@ -1,0 +1,13 @@
+Licencias
+
+Required Notice: Copyright 2026 Salvador González (https://github.com/salvagzpr)
+
+Aplicación creada por Salvador González y compartida con sus amigos para que la disfruten. Licencia PolyForm Noncommercial 1.0.0 <https://polyformproject.org/licenses/noncommercial/1.0.0>: puede usarla, cambiarla y compartirla, pero no con fines comerciales, y hay que conservar este aviso. El texto que vale es el de la licencia, en ../LICENSE.md. Se entrega tal cual, sin garantía.
+
+Modelo 3D: propio, de Salvador González, con la misma licencia que la aplicación.
+
+vendor/three.min.js: three.js <https://threejs.org> y meshoptimizer <https://github.com/zeux/meshoptimizer>, licencia MIT (vendor/LICENSE-three.txt).
+archivo.woff2: tipografía Archivo, The Archivo Project Authors, SIL Open Font License 1.1 (vendor/LICENSE-Archivo.txt).
+Lluvia: datos de Open-Meteo <https://open-meteo.com>.
+
+Las marcas Peugeot y las demás que aparezcan son de sus titulares; esta aplicación no tiene relación con ellas.
