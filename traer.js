@@ -1,0 +1,10 @@
+// ---------- Mudanza desde la aplicación anterior ----------
+/** Recibe los apuntes en el propio enlace, tras #traer=. Esa parte no se envía a ningún servidor. Siempre pregunta antes de guardar. */
+async function traer(){const x=/^#traer=([gj])([\w-]+)$/.exec(location.hash);if(!x)return;history.replaceState(null,'',location.pathname+location.search);
+  const T=['revisiones','avisos','seguros','compras','partes','multas'];let t,j;
+  try{const b=Uint8Array.from(atob(x[2].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));t=x[1]=='g'?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b);j=JSON.parse(t);if(!Array.isArray(j.vehiculos))throw 0}
+  catch{return abre('<div><h2>No se han podido traer</h2><p>El enlace ha llegado incompleto. En la aplicación anterior, use «Guardar copia» y, aquí, «Recuperar una copia».</p><div class="pie"><button data-cierra>Cerrar</button></div></div>')}
+  const n=T.reduce((s,k)=>s+(Array.isArray(j[k])?j[k].length:0),0),hay=T.reduce((s,k)=>s+DATOS[k].todas().length,0),cu=k=>k==1?'1 apunte':k+' apuntes';
+  abre(`<div><h2>Traer sus datos</h2><p>Llegan la ficha del coche y ${cu(n)} de su aplicación anterior. Se guardan solo en este dispositivo.</p>${hay?`<p class="ojo">Aquí ya hay ${cu(hay)}: se sustituirán.</p>`:''}<div class="pie"><button class="pri" id="traelos">Traerlos</button><button data-cierra>Ahora no</button></div></div>`);
+  $('#traelos').onclick=()=>{try{DATOS.repone(t);dibuja();ESCENA.matricula?.(coche().mat||PROPIO.ficticia||'');abre(`<div><h2>Ya están aquí</h2><p>Compruebe que no falta nada. Después instale esta aplicación y quite la anterior: desde ahora, lo que apunte en una no pasa a la otra.</p>${ponla()}<div class="pie"><button data-cierra>Cerrar</button></div></div>`)}catch{abre('<div><h2>No se han podido traer</h2><p>Los datos no tienen el formato esperado. No se ha cambiado nada.</p><div class="pie"><button data-cierra>Cerrar</button></div></div>')}}}
+if(LOCAL){addEventListener('hashchange',traer);traer()}

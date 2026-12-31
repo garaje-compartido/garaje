@@ -1,7 +1,7 @@
 """Revisa las cuatro aplicaciones antes de subir un cambio. Uso: python3 revisar.py [carpeta]   No necesita instalar nada; si hay Node, comprueba también el código.
 Con --privado solo busca datos personales."""
 import json,pathlib,re,shutil,subprocess,sys
-raiz=pathlib.Path(__file__).resolve().parent;COCHES=['208','expert','berlingo','caddy'];mal=[];priv=[];solo='--privado' in sys.argv
+raiz=pathlib.Path(__file__).resolve().parent;COCHES=['406','208','expert','berlingo','caddy'];mal=[];priv=[];solo='--privado' in sys.argv
 for k in [a for a in sys.argv[1:] if a!='--privado'] or COCHES:
     d=raiz/k;no=lambda t:mal.append(f'{k}: {t}');pr=lambda t:priv.append(f'{k}: DATOS PERSONALES. {t}')
     # Lo que la aplicación guarda para abrirse sin conexión tiene que existir
@@ -10,7 +10,7 @@ for k in [a for a in sys.argv[1:] if a!='--privado'] or COCHES:
     for f in json.loads(m[1]) if m else []:
         if f!='./' and not (d/f.split('?')[0]).exists():no(f'falta {f}, citado en sw.js')
     if f"P.dir='{k}'" not in (d/'coche.js').read_text(encoding='utf-8'):no('no cambie P.dir en coche.js: el dueño perdería sus apuntes')
-    if 'Salvador González' not in (d/'app.js').read_text(encoding='utf-8'):no('falta la autoría de Salvador González al pie, en app.js')
+    if 'Salvador González' not in (d/'app.js').read_text(encoding='utf-8'):no('falta el aviso de autoría de Salvador González en la primera línea de app.js')
     if not (d/'LICENCIAS.txt').exists():no('falta LICENCIAS.txt')
     try:
         for i,x in enumerate(json.loads((d/'novedades.json').read_text(encoding='utf-8')),1):
